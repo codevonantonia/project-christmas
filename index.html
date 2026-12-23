@@ -495,26 +495,6 @@ input.wordle-tile{
   .mission-briefing{padding:14px 16px}
 }
 
-
-/* Gallery page: keep the dossier paper frame rectangular, not organic. */
-.paper:has(#gallery:not(.hidden)){
-  border-radius:14px !important;
-  overflow:visible;
-}
-.paper:has(#gallery:not(.hidden)):before{
-  border-radius:8px !important;
-}
-@media(max-width:500px){
-  .paper:has(#gallery:not(.hidden)){
-    border-radius:12px !important;
-    padding:24px 18px;
-  }
-  .paper:has(#gallery:not(.hidden)):before{
-    inset:9px;
-    border-radius:7px !important;
-  }
-}
-
 </style><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 </head>
 <body><main><section class="paper"><div class="content">
@@ -527,23 +507,14 @@ input.wordle-tile{
 <section id="start">
   <div class="status-pill status-warning">ZUGANG GESPERRT</div>
   <h2>DEINE MISSION BEGINNT</h2>
-  <div class="mission-intro">
-    <p>Eine geheime Weihnachtsakte wurde verschlossen.</p>
-    <p class="chosen-one"><span class="chosen-eyebrow">GEHEIME SONDERMITTEILUNG</span><strong>Pina, du wurdest auserwählt.</strong><span>Nur du kannst die Spuren entschlüsseln und das Geheimnis lüften.</span></p>
-    <p>Die letzte Person, die Zugang hatte, hinterließ nur eine Nachricht:</p>
-  </div>
-  <blockquote class="mission-quote">„Vier Ziffern bilden den Schlüssel. Keine davon ist zufällig.<br><br>Wer die Hinweise richtig kombiniert, wird das Geheimnis hinter dem Schloss entdecken.“</blockquote>
-  <div class="mission-briefing">
-    <div class="mission-label">DEINE MISSION</div>
-    <ol>
-      <li>Entschlüssle den Zahlencode.</li>
-      <li>Öffne die Weihnachtskugel.</li>
-      <li>Finde die nächste Spur.</li>
-    </ol>
-  </div>
+  <p>Eine geheime Weihnachtsakte wurde verschlossen.
+
+Der Zugang ist nur für diejenigen bestimmt, die bereit sind, das Geheimnis zu entschlüsseln.
+
+Pina, bist du bereit, deine Mission anzunehmen?</p>
   <button onclick="show('puzzle')">MISSION STARTEN</button>
 </section>
-<section id="puzzle" class="hidden"><div class="status-pill status-warning">LEVEL 1 · NACHRICHT VERSCHLÜSSELT</div><h2>DIE ERSTE SPUR</h2><p>Eine Nachricht wurde abgefangen. Der Absender hat sie mit einer alten Verschlüsselung verborgen.</p><div class="cipher">ZRUGOH</div><p>Ein Hinweis wurde in der Akte gefunden:<br><em>„Julius war drei Schritte voraus. Um die Wahrheit zu finden, musst du zurückgehen.“</em></p><p>Entschlüssle die Nachricht und gib das geheime Wort ein.</p><input id="answer" placeholder="Geheimes Wort" autocomplete="off" autocapitalize="characters"><br><button onclick="check()">NACHRICHT ENTSCHLÜSSELN</button><div class="msg" id="pmsg"></div></section>
+<section id="puzzle" class="hidden"><div class="status-pill status-warning">LEVEL 1 · NACHRICHT VERSCHLÜSSELT</div><h2>DIE GEHEIMBOTSCHAFT</h2><p>Eine Nachricht wurde abgefangen. Der Absender hat sie mit einer alten Verschlüsselung verborgen.</p><div class="cipher">ZRUGOH</div><p>Ein Hinweis wurde in der Akte gefunden:<br><em>„Julius war drei Schritte voraus. Um die Wahrheit zu finden, musst du zurückgehen.“</em></p><p>Entschlüssle die Nachricht und gib das geheime Wort ein.</p><input id="answer" placeholder="Geheimes Wort" autocomplete="off" autocapitalize="characters"><br><button onclick="check()">NACHRICHT ENTSCHLÜSSELN</button><div class="msg" id="pmsg"></div></section>
 <section id="wordle" class="hidden">
   <div class="status-pill status-warning">LEVEL 2 · WORTCODE GESPERRT</div>
   <h2>DAS GEHEIME WEIHNACHTSWORT</h2>
@@ -605,7 +576,7 @@ const EMAILJS_CONFIG = {
   templateId: "template_5hlw8q8",
   publicKey: "4alG7vRlYrrJq7e68"
 };
-const STORAGE_KEY = "projectSilentNight_progress_v4";
+const STORAGE_KEY = "projectSilentNight_progress_v6";
 const VALID_STEPS = ["start", "puzzle", "wordle", "reveal", "gallery", "accessories", "final"];
 
 let designs = [];
