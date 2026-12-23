@@ -424,6 +424,97 @@ input.wordle-tile{
   }
 }
 
+
+/* Personal mission briefing for Pina */
+.mission-intro p{margin:12px auto}
+.chosen-one{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  max-width:540px;
+  margin:21px auto 22px!important;
+  padding:15px 18px 16px;
+  border:1px solid #e6d4da;
+  border-left:4px solid var(--wine);
+  border-radius:10px;
+  background:linear-gradient(110deg,#fff7f7,#fbf1f0);
+}
+.chosen-eyebrow{
+  color:var(--wine);
+  font:700 .62rem 'Space Grotesk',sans-serif;
+  letter-spacing:.16em;
+}
+.chosen-one strong{
+  color:var(--wine-dark);
+  font:700 clamp(1.35rem,4vw,1.65rem)/1.2 'Space Grotesk',sans-serif;
+  letter-spacing:-.035em;
+}
+.chosen-one span:last-child{
+  color:#665b60;
+  font:500 .94rem/1.45 'DM Sans',sans-serif;
+}
+.mission-quote{
+  max-width:590px;
+  margin:18px auto 22px;
+  padding:17px 20px;
+  border-left:3px solid #b77c35;
+  border-top:1px solid #ecdfd5;
+  border-bottom:1px solid #ecdfd5;
+  background:#fbf7f1;
+  color:#4a3c36;
+  text-align:left;
+  font:italic 500 clamp(1.02rem,2.8vw,1.12rem)/1.58 'DM Sans',sans-serif;
+}
+.mission-briefing{
+  max-width:500px;
+  margin:20px auto 23px;
+  padding:16px 19px 15px;
+  border:1px solid #e7dce0;
+  border-radius:10px;
+  background:#fff;
+  text-align:left;
+}
+.mission-label{
+  margin-bottom:10px;
+  color:var(--wine);
+  font:700 .7rem 'Space Grotesk',sans-serif;
+  letter-spacing:.16em;
+}
+.mission-briefing ol{
+  margin:0;
+  padding-left:1.35rem;
+  color:#393237;
+  font:600 .98rem/1.85 'DM Sans',sans-serif;
+}
+.mission-briefing li{padding-left:4px}
+.mission-briefing li::marker{color:var(--wine);font-weight:800}
+@media(max-width:500px){
+  .chosen-one{padding:13px 12px}
+  .mission-quote{padding:14px 15px}
+  .mission-briefing{padding:14px 16px}
+}
+
+
+/* Gallery page: keep the dossier paper frame rectangular, not organic. */
+.paper:has(#gallery:not(.hidden)){
+  border-radius:14px !important;
+  overflow:visible;
+}
+.paper:has(#gallery:not(.hidden)):before{
+  border-radius:8px !important;
+}
+@media(max-width:500px){
+  .paper:has(#gallery:not(.hidden)){
+    border-radius:12px !important;
+    padding:24px 18px;
+  }
+  .paper:has(#gallery:not(.hidden)):before{
+    inset:9px;
+    border-radius:7px !important;
+  }
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 </head>
 <body><main><section class="paper"><div class="content">
@@ -433,11 +524,25 @@ input.wordle-tile{
   <div class="script">Eine geheime Weihnachtsmission</div>
   <div class="dossier-bottom"><span>GEHEIMAKTE</span><span class="dossier-rule"></span><span>SN / 001</span></div>
 </header>
-<section id="start"><div class="status-pill status-warning">ZUGANG GESPERRT</div><h2>DEINE MISSION BEGINNT</h2><p>Eine geheime Weihnachtsakte wurde verschlossen.
-
-Der Zugang ist nur für diejenigen bestimmt, die bereit sind, das Geheimnis zu entschlüsseln.
-
-Deine Mission beginnt jetzt.</p><button onclick="show('puzzle')">MISSION STARTEN</button></section>
+<section id="start">
+  <div class="status-pill status-warning">ZUGANG GESPERRT</div>
+  <h2>DEINE MISSION BEGINNT</h2>
+  <div class="mission-intro">
+    <p>Eine geheime Weihnachtsakte wurde verschlossen.</p>
+    <p class="chosen-one"><span class="chosen-eyebrow">GEHEIME SONDERMITTEILUNG</span><strong>Pina, du wurdest auserwählt.</strong><span>Nur du kannst die Spuren entschlüsseln und das Geheimnis lüften.</span></p>
+    <p>Die letzte Person, die Zugang hatte, hinterließ nur eine Nachricht:</p>
+  </div>
+  <blockquote class="mission-quote">„Vier Ziffern bilden den Schlüssel. Keine davon ist zufällig.<br><br>Wer die Hinweise richtig kombiniert, wird das Geheimnis hinter dem Schloss entdecken.“</blockquote>
+  <div class="mission-briefing">
+    <div class="mission-label">DEINE MISSION</div>
+    <ol>
+      <li>Entschlüssle den Zahlencode.</li>
+      <li>Öffne die Weihnachtskugel.</li>
+      <li>Finde die nächste Spur.</li>
+    </ol>
+  </div>
+  <button onclick="show('puzzle')">MISSION STARTEN</button>
+</section>
 <section id="puzzle" class="hidden"><div class="status-pill status-warning">LEVEL 1 · NACHRICHT VERSCHLÜSSELT</div><h2>DIE ERSTE SPUR</h2><p>Eine Nachricht wurde abgefangen. Der Absender hat sie mit einer alten Verschlüsselung verborgen.</p><div class="cipher">ZRUGOH</div><p>Ein Hinweis wurde in der Akte gefunden:<br><em>„Julius war drei Schritte voraus. Um die Wahrheit zu finden, musst du zurückgehen.“</em></p><p>Entschlüssle die Nachricht und gib das geheime Wort ein.</p><input id="answer" placeholder="Geheimes Wort" autocomplete="off" autocapitalize="characters"><br><button onclick="check()">NACHRICHT ENTSCHLÜSSELN</button><div class="msg" id="pmsg"></div></section>
 <section id="wordle" class="hidden">
   <div class="status-pill status-warning">LEVEL 2 · WORTCODE GESPERRT</div>
