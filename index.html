@@ -495,6 +495,30 @@ input.wordle-tile{
   .mission-briefing{padding:14px 16px}
 }
 
+
+/* Reliable rectangular paper frame while the long BURGA gallery is open. */
+.paper.gallery-mode{
+  border-radius:16px !important;
+  border:2px solid var(--wine) !important;
+  background:var(--ivory) !important;
+  box-shadow:0 12px 35px rgba(81,38,56,.10) !important;
+}
+.paper.gallery-mode::before{
+  inset:10px !important;
+  border:1px dashed #8c003866 !important;
+  border-radius:9px !important;
+}
+@media(max-width:500px){
+  .paper.gallery-mode{
+    border-radius:14px !important;
+    padding:24px 18px !important;
+  }
+  .paper.gallery-mode::before{
+    inset:9px !important;
+    border-radius:7px !important;
+  }
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 </head>
 <body><main><section class="paper"><div class="content">
@@ -647,6 +671,8 @@ function show(id) {
   const target = document.getElementById(id);
   if (!target) return;
   target.classList.remove('hidden');
+  const paper = document.querySelector('.paper');
+  if (paper) paper.classList.toggle('gallery-mode', id === 'gallery');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   updateGalleryControls();
   saveState();
