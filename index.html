@@ -383,12 +383,45 @@ input.wordle-tile{
   .paper:after{left:24px;width:94px}
   .dossier-header{padding:17px 15px 14px;margin-bottom:22px;border-radius:10px}
   .dossier-meta{font-size:.58rem;letter-spacing:.12em}
-  .brand-title{font-size:clamp(3.75rem,17vw,4.6rem)}
+  .brand-title{font-size:clamp(2.55rem,10.5vw,3.15rem);white-space:nowrap;letter-spacing:0;max-width:100%}
   .script{font-size:.82rem;letter-spacing:.025em}
   .status-pill{font-size:.63rem;margin-top:6px}
   h2{font-size:1.42rem}
   p{font-size:.98rem;line-height:1.55}
   .tile strong{font-size:.84rem}
+}
+
+
+/* Restore the original handmade paper frame from the reference screenshot. */
+.paper,
+.paper:has(#gallery:not(.hidden)){
+  border:2px solid var(--wine);
+  border-radius:48% 3% 45% 4% / 3% 44% 3% 40%;
+  background:var(--ivory);
+  box-shadow:0 12px 35px rgba(81,38,56,.10);
+}
+.paper:before,
+.paper:has(#gallery:not(.hidden)):before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px dashed #8c003866;
+  border-radius:inherit;
+  pointer-events:none;
+}
+.paper:after{display:none}
+@media(max-width:500px){
+  .paper,
+  .paper:has(#gallery:not(.hidden)){
+    min-height:0;
+    padding:24px 18px;
+    border-radius:48% 3% 45% 4% / 3% 44% 3% 40%;
+  }
+  .paper:before,
+  .paper:has(#gallery:not(.hidden)):before{
+    inset:9px;
+    border-radius:inherit;
+  }
 }
 
 </style><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
